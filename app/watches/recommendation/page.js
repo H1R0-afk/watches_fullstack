@@ -105,32 +105,50 @@ export default function RecommendationPage() {
     setResult(scored[0]);
   }
 
+  const headingFont = "Georgia, 'Times New Roman', serif";
+  const bodyFont = "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif";
+
   if (loading) {
     return (
-      <div style={{ maxWidth: 640, margin: "48px auto", padding: "0 20px", textAlign: "center", fontFamily: "system-ui, sans-serif" }}>
-        Loading...
+      <div style={{ maxWidth: 640, margin: "64px auto", padding: "0 20px", textAlign: "center", fontFamily: bodyFont, color: "#c9bfae" }}>
+        Loading collection...
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 640, margin: "36px auto", padding: "0 20px", textAlign: "center", fontFamily: "system-ui, sans-serif" }}>
-      <h1 style={{ margin: "0 0 8px", fontSize: "1.8rem" }}>
+    <div style={{ maxWidth: 640, margin: "36px auto 56px", padding: "0 20px", textAlign: "center", fontFamily: bodyFont }}>
+      <p style={{ margin: "0 0 6px", fontSize: "0.78rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#c8a96e" }}>
+        Watch Log Curator
+      </p>
+      <h1 style={{ margin: "0 0 8px", fontSize: "1.95rem", fontFamily: headingFont, color: "#f7f2e8" }}>
         Recommendation for Today
       </h1>
-      <p style={{ margin: "0 0 24px", fontSize: "0.95rem" }}>
+      <p style={{ margin: "0 0 24px", fontSize: "0.96rem", fontStyle: "italic", color: "#b8ae9e" }}>
         Answer three quick questions to pick the best watch from your collection.
       </p>
 
-      <form onSubmit={getRecommendation} style={{ display: "grid", gap: 16, textAlign: "left" }}>
+      <form
+        onSubmit={getRecommendation}
+        style={{
+          display: "grid",
+          gap: 16,
+          textAlign: "left",
+          background: "linear-gradient(180deg, #1d1a17 0%, #171412 100%)",
+          border: "1px solid #2e2923",
+          borderRadius: 14,
+          padding: 22,
+          boxShadow: "0 8px 20px rgba(0, 0, 0, 0.32)",
+        }}
+      >
         <div>
-          <label style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>
+          <label style={{ display: "block", marginBottom: 6, fontWeight: 600, color: "#e8dfd0" }}>
             1. What is your mood today?
           </label>
           <select
             value={mood}
             onChange={(e) => setMood(e.target.value)}
-            style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+            style={{ width: "100%", padding: 10, borderRadius: 8, backgroundColor: "#12100e", color: "#f3ede2", border: "1px solid #3c352d", fontFamily: bodyFont }}
           >
             <option value="Calm & Classic">Calm &amp; Classic</option>
             <option value="Energetic & Sporty">Energetic &amp; Sporty</option>
@@ -140,13 +158,13 @@ export default function RecommendationPage() {
         </div>
 
         <div>
-          <label style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>
+          <label style={{ display: "block", marginBottom: 6, fontWeight: 600, color: "#e8dfd0" }}>
             2. What kind of places will you go today?
           </label>
           <select
             value={place}
             onChange={(e) => setPlace(e.target.value)}
-            style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+            style={{ width: "100%", padding: 10, borderRadius: 8, backgroundColor: "#12100e", color: "#f3ede2", border: "1px solid #3c352d", fontFamily: bodyFont }}
           >
             <option value="Office / University">Office / University</option>
             <option value="Formal Event / Dinner">Formal Event / Dinner</option>
@@ -156,13 +174,13 @@ export default function RecommendationPage() {
         </div>
 
         <div>
-          <label style={{ display: "block", marginBottom: 6, fontWeight: 600 }}>
+          <label style={{ display: "block", marginBottom: 6, fontWeight: 600, color: "#e8dfd0" }}>
             3. What are your outfit colors today?
           </label>
           <select
             value={outfitColor}
             onChange={(e) => setOutfitColor(e.target.value)}
-            style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #d1d5db" }}
+            style={{ width: "100%", padding: 10, borderRadius: 8, backgroundColor: "#12100e", color: "#f3ede2", border: "1px solid #3c352d", fontFamily: bodyFont }}
           >
             <option value="Earth Tones (Brown / Beige / Olive)">Earth Tones (Brown / Beige / Olive)</option>
             <option value="All Black / Dark Monochrome">All Black / Dark Monochrome</option>
@@ -177,8 +195,12 @@ export default function RecommendationPage() {
             marginTop: 4,
             padding: "10px 16px",
             borderRadius: 8,
-            border: "1px solid #d1d5db",
-            fontWeight: 600,
+            backgroundColor: "#c8a96e",
+            color: "#161310",
+            border: "1px solid #d7ba82",
+            fontWeight: 700,
+            fontFamily: bodyFont,
+            fontSize: "0.95rem",
             cursor: "pointer",
           }}
         >
@@ -189,48 +211,68 @@ export default function RecommendationPage() {
       {result && (
         <div
           style={{
-            marginTop: 28,
-            padding: 20,
-            border: "1px solid #e5e7eb",
-            borderRadius: 12,
+            marginTop: 26,
+            padding: 22,
+            background: "linear-gradient(180deg, #1d1a17 0%, #171412 100%)",
+            border: "1px solid #8d7449",
+            borderRadius: 14,
             textAlign: "center",
+            boxShadow: "0 10px 24px rgba(0, 0, 0, 0.4)",
           }}
         >
-          <p style={{ margin: "0 0 8px", fontSize: "0.85rem", fontWeight: 600, textTransform: "uppercase", letterSpacing: 1 }}>
+          <p style={{ margin: "0 0 10px", fontSize: "0.8rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.18em", color: "#c8a96e" }}>
             Today&apos;s Best Match
           </p>
 
           {result.watch.coverimage && (
-            <img
-              src={result.watch.coverimage}
-              alt={`${result.watch.brand} ${result.watch.model}`}
+            <div
               style={{
                 width: "100%",
-                maxWidth: 320,
-                height: 190,
-                objectFit: "cover",
-                borderRadius: 8,
+                maxWidth: 330,
+                padding: 4,
+                borderRadius: 10,
+                backgroundColor: "#110f0d",
+                border: "1px solid #2c2620",
                 margin: "0 auto 14px",
-                display: "block",
               }}
-            />
+            >
+              <img
+                src={result.watch.coverimage}
+                alt={`${result.watch.brand} ${result.watch.model}`}
+                style={{
+                  width: "100%",
+                  height: 195,
+                  objectFit: "cover",
+                  borderRadius: 7,
+                  display: "block",
+                }}
+              />
+            </div>
           )}
 
-          <h2 style={{ margin: "0 0 6px", fontSize: "1.3rem" }}>
+          <div style={{ display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
+            <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: "0.78rem", fontWeight: 600, backgroundColor: "#26221c", color: "#d9be89", border: "1px solid #443929" }}>
+              {result.watch.movement}
+            </span>
+            <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: "0.78rem", fontWeight: 600, backgroundColor: "#1e241d", color: "#b8c7a6", border: "1px solid #344031" }}>
+              {result.watch.accuracy_spd} s/day
+            </span>
+            <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: "0.78rem", backgroundColor: "#211e1b", color: "#c5bba9", border: "1px solid #35302a" }}>
+              {result.watch.wear_count} wears
+            </span>
+          </div>
+
+          <h2 style={{ margin: "0 0 6px", fontSize: "1.32rem", fontFamily: headingFont, color: "#f7f2e8" }}>
             {result.watch.brand} {result.watch.model}
           </h2>
 
-          <p style={{ margin: "4px 0", fontSize: "0.92rem" }}>
-            <strong>Movement:</strong> {result.watch.movement} · <strong>Strap:</strong> {result.watch.strap}
-          </p>
-
-          <p style={{ margin: "4px 0 12px", fontSize: "0.92rem" }}>
-            <strong>Accuracy:</strong> {result.watch.accuracy_spd} s/day · <strong>Wears:</strong> {result.watch.wear_count}
+          <p style={{ margin: "4px 0 12px", fontSize: "0.92rem", color: "#cfc6b6" }}>
+            <strong style={{ color: "#e8dfd0" }}>Strap:</strong> {result.watch.strap}
           </p>
 
           {result.reasons.length > 0 && (
-            <p style={{ margin: "0 0 16px", fontSize: "0.9rem" }}>
-              <strong>Why it fits today:</strong> {result.reasons.join("; ")}.
+            <p style={{ margin: "0 0 16px", fontSize: "0.9rem", color: "#b8ae9e", lineHeight: 1.45 }}>
+              <strong style={{ color: "#e2c893" }}>Why it fits today:</strong> {result.reasons.join("; ")}.
             </p>
           )}
 
@@ -238,11 +280,14 @@ export default function RecommendationPage() {
             href={`/watches/${result.watch.id}`}
             style={{
               display: "inline-block",
-              padding: "7px 14px",
-              borderRadius: 6,
-              border: "1px solid #d1d5db",
+              padding: "7px 16px",
+              borderRadius: 7,
+              backgroundColor: "#221e1a",
+              color: "#e2c893",
+              border: "1px solid #493d2c",
               textDecoration: "none",
-              fontWeight: 500,
+              fontWeight: 600,
+              fontSize: "0.88rem",
             }}
           >
             View Watch Details
@@ -251,7 +296,9 @@ export default function RecommendationPage() {
       )}
 
       <p style={{ marginTop: 22 }}>
-        <Link href="/watches">Back to All Watches</Link>
+        <Link href="/watches" style={{ color: "#d4b475", textDecoration: "none", fontWeight: 600 }}>
+          ← Back to Watch Log
+        </Link>
       </p>
     </div>
   );
