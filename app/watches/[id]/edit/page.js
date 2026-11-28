@@ -70,41 +70,83 @@ export default function EditWatchPage() {
     }
   }
 
+  const headingFont = "Georgia, 'Times New Roman', serif";
+  const bodyFont = "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif";
+  const inputStyle = {
+    width: "100%",
+    padding: "10px 12px",
+    borderRadius: 8,
+    backgroundColor: "#12100e",
+    color: "#f3ede2",
+    border: "1px solid #3c352d",
+    fontFamily: bodyFont,
+    fontSize: "0.95rem",
+  };
+
   if (loading) {
     return (
-      <div style={{ maxWidth: 600, margin: "48px auto", padding: "0 20px", textAlign: "center", fontFamily: "system-ui, sans-serif" }}>
-        Loading...
+      <div style={{ maxWidth: 600, margin: "64px auto", padding: "0 20px", textAlign: "center", fontFamily: bodyFont, color: "#c9bfae" }}>
+        Loading watch...
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: 600, margin: "36px auto", padding: "0 20px", textAlign: "center", fontFamily: "system-ui, sans-serif" }}>
-      <h1 style={{ margin: "0 0 18px", fontSize: "1.75rem" }}>Edit Watch</h1>
+    <div style={{ maxWidth: 600, margin: "40px auto 56px", padding: "0 20px", textAlign: "center", fontFamily: bodyFont }}>
+      <p style={{ margin: "0 0 6px", fontSize: "0.78rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#c8a96e" }}>
+        Watch Log Entry
+      </p>
+      <h1 style={{ margin: "0 0 22px", fontSize: "1.9rem", fontFamily: headingFont, color: "#f7f2e8" }}>
+        Edit Watch
+      </h1>
 
-      <form onSubmit={onSubmit} style={{ display: "grid", gap: 12 }}>
-        <input name="brand" placeholder="Brand" value={form.brand} onChange={onChange} required style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="model" placeholder="Model" value={form.model} onChange={onChange} required style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="movement" placeholder="Movement (e.g. Automatic, Quartz)" value={form.movement} onChange={onChange} required style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="strap" placeholder="Strap (e.g. Leather, Resin)" value={form.strap} onChange={onChange} required style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="accuracy_spd" placeholder="Accuracy (s/day, e.g. 6.5)" value={form.accuracy_spd} onChange={onChange} style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="last_worn" placeholder="Last Worn Date (YYYY-MM-DD)" value={form.last_worn} onChange={onChange} style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="wear_count" placeholder="Wear Count" value={form.wear_count} onChange={onChange} style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <textarea name="service_note" placeholder="Service & Maintenance Notes" rows={4} value={form.service_note} onChange={onChange} style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
-        <input name="coverimage" placeholder="Photo URL" value={form.coverimage} onChange={onChange} style={{ padding: 8, borderRadius: 6, border: "1px solid #d1d5db" }} />
+      <form
+        onSubmit={onSubmit}
+        style={{
+          display: "grid",
+          gap: 12,
+          background: "linear-gradient(180deg, #1d1a17 0%, #171412 100%)",
+          border: "1px solid #2e2923",
+          borderRadius: 14,
+          padding: 24,
+          boxShadow: "0 10px 24px rgba(0, 0, 0, 0.38)",
+        }}
+      >
+        <input name="brand" placeholder="Brand" value={form.brand} onChange={onChange} required style={inputStyle} />
+        <input name="model" placeholder="Model" value={form.model} onChange={onChange} required style={inputStyle} />
+        <input name="movement" placeholder="Movement (e.g. Automatic, Quartz)" value={form.movement} onChange={onChange} required style={inputStyle} />
+        <input name="strap" placeholder="Strap (e.g. Leather, Resin)" value={form.strap} onChange={onChange} required style={inputStyle} />
+        <input name="accuracy_spd" placeholder="Accuracy (s/day, e.g. 6.5)" value={form.accuracy_spd} onChange={onChange} style={inputStyle} />
+        <input name="last_worn" placeholder="Last Worn Date (YYYY-MM-DD)" value={form.last_worn} onChange={onChange} style={inputStyle} />
+        <input name="wear_count" placeholder="Wear Count" value={form.wear_count} onChange={onChange} style={inputStyle} />
+        <textarea name="service_note" placeholder="Service & Maintenance Notes" rows={4} value={form.service_note} onChange={onChange} style={inputStyle} />
+        <input name="coverimage" placeholder="Photo URL" value={form.coverimage} onChange={onChange} style={inputStyle} />
 
         <button
           disabled={saving}
-          style={{ padding: "9px 16px", borderRadius: 6, border: "1px solid #d1d5db", fontWeight: 600, cursor: "pointer" }}
+          style={{
+            marginTop: 4,
+            padding: "10px 18px",
+            borderRadius: 8,
+            backgroundColor: "#c8a96e",
+            color: "#161310",
+            border: "1px solid #d7ba82",
+            fontWeight: 700,
+            fontFamily: bodyFont,
+            fontSize: "0.95rem",
+            cursor: "pointer",
+          }}
         >
-          {saving ? "Saving..." : "Save changes"}
+          {saving ? "Saving..." : "Save Changes"}
         </button>
 
-        {error && <div style={{ color: "crimson" }}>{error}</div>}
+        {error && <div style={{ color: "#e6a69e" }}>{error}</div>}
       </form>
 
-      <p style={{ marginTop: 16 }}>
-        <Link href={`/watches/${id}`}>Cancel</Link>
+      <p style={{ marginTop: 20 }}>
+        <Link href={`/watches/${id}`} style={{ color: "#d4b475", textDecoration: "none", fontWeight: 600 }}>
+          ← Cancel
+        </Link>
       </p>
     </div>
   );
