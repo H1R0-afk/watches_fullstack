@@ -27,9 +27,12 @@ export default function Page() {
   return (
     <div style={{ maxWidth: 980, margin: "36px auto", padding: "0 20px", fontFamily: "system-ui, sans-serif" }}>
       <header style={{ textAlign: "center", marginBottom: 28 }}>
-        <h1 style={{ margin: "0 0 14px", fontSize: "1.85rem" }}>
-          Watch Rotation, Accuracy &amp; Service
+        <h1 style={{ margin: "0 0 6px", fontSize: "2.1rem", fontWeight: 700 }}>
+          Watch Log
         </h1>
+        <p style={{ margin: "0 0 18px", fontSize: "1rem", opacity: 0.8 }}>
+          Watch Rotation, Accuracy &amp; Service Tracker
+        </p>
         <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
           <Link
             href="/watches/new"
