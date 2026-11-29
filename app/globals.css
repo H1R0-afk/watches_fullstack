@@ -11,7 +11,7 @@ html {
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -20,6 +20,11 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+  background-color: #12100e;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.11) 0%, rgba(18, 16, 14, 0) 58%),
+    radial-gradient(rgba(243, 237, 226, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
   font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -43,28 +48,16 @@ a {
   text-decoration: none;
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  background-color: #12100e;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.11) 0%, rgba(18, 16, 14, 0) 58%),
-    radial-gradient(rgba(243, 237, 226, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px;
-  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 @media (max-width: 640px) {
   .watch-page-wrap {
-    margin: 18px auto 40px !important;
-    padding: 0 14px !important;
+    margin: 16px auto 36px !important;
+    padding: 0 12px !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
   }
 
   .watch-title {
-    font-size: 2rem !important;
+    font-size: 1.9rem !important;
   }
 
   .watch-stats-grid {
@@ -72,28 +65,37 @@ body {
     gap: 10px !important;
   }
 
+  .watch-stats-grid > div {
+    min-width: 0 !important;
+    padding: 12px !important;
+  }
+
   .watch-filter-bar {
     padding: 10px 12px !important;
+    max-width: 100% !important;
   }
 
   .watch-search-input {
     width: 100% !important;
+    max-width: 100% !important;
     min-width: 0 !important;
   }
 
   .watch-carousel {
-    gap: 14px !important;
+    gap: 12px !important;
     padding-left: 2px !important;
     padding-right: 2px !important;
+    max-width: 100% !important;
   }
 
   .watch-card {
     flex: 0 0 calc(100vw - 36px) !important;
-    max-width: 350px;
-    padding: 15px !important;
+    max-width: calc(100vw - 36px) !important;
+    min-width: 0 !important;
+    padding: 14px !important;
   }
 
   .watch-card img {
-    height: 180px !important;
+    height: 175px !important;
   }
 }
