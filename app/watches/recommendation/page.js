@@ -24,6 +24,7 @@ export default function RecommendationPage() {
     e.preventDefault();
     if (watches.length === 0) return;
 
+    const today = new Date();
     const scored = watches.map((watch) => {
       let score = 0;
       const reasons = [];
@@ -95,8 +96,13 @@ export default function RecommendationPage() {
         }
       }
 
-      const wearBonus = Math.max(0, 30 - Number(watch.wear_count || 0)) * 0.05;
-      score += wearBonus;
+      if (watch.last_worn) {
+        const lastDate = new Date(watch.last_worn);
+        if (!Number.isNaN(lastDate.getTime())) {
+          const daysSinceWorn = Math.max(0, Math.floor((today - lastDate) / (1000 * 60 * 60 * 24)));
+          score += Math.min(daysSinceWorn, 14) * 0.1;
+        }
+      }
 
       return { watch, score, reasons };
     });
@@ -257,9 +263,6 @@ export default function RecommendationPage() {
             <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: "0.78rem", fontWeight: 600, backgroundColor: "#1e241d", color: "#b8c7a6", border: "1px solid #344031" }}>
               {result.watch.accuracy_spd} s/day
             </span>
-            <span style={{ padding: "3px 10px", borderRadius: 999, fontSize: "0.78rem", backgroundColor: "#211e1b", color: "#c5bba9", border: "1px solid #35302a" }}>
-              {result.watch.wear_count} wears
-            </span>
           </div>
 
           <h2 style={{ margin: "0 0 6px", fontSize: "1.32rem", fontFamily: headingFont, color: "#f7f2e8" }}>
@@ -267,7 +270,7 @@ export default function RecommendationPage() {
           </h2>
 
           <p style={{ margin: "4px 0 12px", fontSize: "0.92rem", color: "#cfc6b6" }}>
-            <strong style={{ color: "#e8dfd0" }}>Strap:</strong> {result.watch.strap}
+            <strong style={{ color: "#e8dfd0" }}>Strap:</strong> {result.watch.strap} · <strong style={{ color: "#e8dfd0" }}>Purchased:</strong> {result.watch.purchase_date || "—"}
           </p>
 
           {result.reasons.length > 0 && (

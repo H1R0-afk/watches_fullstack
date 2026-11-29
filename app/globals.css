@@ -42,3 +42,17 @@ a {
   color: #d4b475;
   text-decoration: none;
 }
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #12100e;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 169, 110, 0.11) 0%, rgba(18, 16, 14, 0) 58%),
+    radial-gradient(rgba(243, 237, 226, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

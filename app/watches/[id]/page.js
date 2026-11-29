@@ -3,6 +3,18 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 
+function getWarrantyNotice(warrantyDate) {
+  if (!warrantyDate) return "Not recorded";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const expiry = new Date(warrantyDate);
+  if (Number.isNaN(expiry.getTime())) return warrantyDate;
+  const diffDays = Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
+  if (diffDays < 0) return `${warrantyDate} (Expired ${Math.abs(diffDays)} days ago)`;
+  if (diffDays <= 60) return `${warrantyDate} (Expiring in ${diffDays} days — schedule checkup)`;
+  return `${warrantyDate} (${diffDays} days remaining)`;
+}
+
 export default function Page() {
   const { id } = useParams();
   const router = useRouter();
@@ -132,26 +144,20 @@ export default function Page() {
           >
             {Number(watch.accuracy_spd) === 0 ? "0.00 s/day" : `${watch.accuracy_spd} s/day`}
           </span>
-          <span
-            style={{
-              padding: "3px 10px",
-              borderRadius: 999,
-              fontSize: "0.78rem",
-              backgroundColor: "#211e1b",
-              color: "#c5bba9",
-              border: "1px solid #35302a",
-            }}
-          >
-            {watch.wear_count} wears
-          </span>
         </div>
 
-        <div style={{ borderTop: "1px solid #2b2620", paddingTop: 14, fontSize: "0.95rem", color: "#cfc6b6", lineHeight: 1.7 }}>
+        <div style={{ borderTop: "1px solid #2b2620", paddingTop: 14, fontSize: "0.95rem", color: "#cfc6b6", lineHeight: 1.75 }}>
           <p style={{ margin: "4px 0" }}>
             <strong style={{ color: "#e8dfd0" }}>Strap:</strong> {watch.strap}
           </p>
           <p style={{ margin: "4px 0" }}>
             <strong style={{ color: "#e8dfd0" }}>Last Worn:</strong> {watch.last_worn || "—"}
+          </p>
+          <p style={{ margin: "4px 0" }}>
+            <strong style={{ color: "#e8dfd0" }}>Date of Purchase:</strong> {watch.purchase_date || "—"}
+          </p>
+          <p style={{ margin: "4px 0" }}>
+            <strong style={{ color: "#e8dfd0" }}>Service Warranty:</strong> {getWarrantyNotice(watch.warranty_date)}
           </p>
           <p style={{ margin: "6px 0 0", color: "#b8ae9e" }}>
             <strong style={{ color: "#e8dfd0" }}>Service / Notes:</strong> {watch.service_note || "—"}

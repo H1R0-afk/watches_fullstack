@@ -12,7 +12,8 @@ export default function NewWatchPage() {
     strap: "",
     accuracy_spd: "",
     last_worn: "",
-    wear_count: "",
+    purchase_date: "",
+    warranty_date: "",
     service_note: "",
     coverimage: "",
   });
@@ -32,7 +33,6 @@ export default function NewWatchPage() {
         body: JSON.stringify({
           ...form,
           accuracy_spd: form.accuracy_spd ? Number(form.accuracy_spd) : 0,
-          wear_count: form.wear_count ? Number(form.wear_count) : 0,
         }),
       });
       const data = await res.json();
@@ -56,6 +56,14 @@ export default function NewWatchPage() {
     border: "1px solid #3c352d",
     fontFamily: bodyFont,
     fontSize: "0.95rem",
+  };
+  const labelStyle = {
+    display: "block",
+    textAlign: "left",
+    fontSize: "0.85rem",
+    color: "#c8a96e",
+    marginBottom: 4,
+    fontWeight: 600,
   };
 
   return (
@@ -82,10 +90,24 @@ export default function NewWatchPage() {
         <input name="brand" placeholder="Brand" value={form.brand} onChange={onChange} required style={inputStyle} />
         <input name="model" placeholder="Model" value={form.model} onChange={onChange} required style={inputStyle} />
         <input name="movement" placeholder="Movement (e.g. Automatic, Quartz)" value={form.movement} onChange={onChange} required style={inputStyle} />
-        <input name="strap" placeholder="Strap (e.g. Leather, Resin)" value={form.strap} onChange={onChange} required style={inputStyle} />
+        <input name="strap" placeholder="Strap (e.g. Leather, Stainless Steel)" value={form.strap} onChange={onChange} required style={inputStyle} />
         <input name="accuracy_spd" placeholder="Accuracy (s/day, e.g. 6.5)" value={form.accuracy_spd} onChange={onChange} style={inputStyle} />
-        <input name="last_worn" placeholder="Last Worn Date (YYYY-MM-DD)" value={form.last_worn} onChange={onChange} style={inputStyle} />
-        <input name="wear_count" placeholder="Wear Count" value={form.wear_count} onChange={onChange} style={inputStyle} />
+
+        <div>
+          <label style={labelStyle}>Last Worn Date</label>
+          <input type="date" name="last_worn" value={form.last_worn} onChange={onChange} style={inputStyle} />
+        </div>
+
+        <div>
+          <label style={labelStyle}>Date of Purchase</label>
+          <input type="date" name="purchase_date" value={form.purchase_date} onChange={onChange} style={inputStyle} />
+        </div>
+
+        <div>
+          <label style={labelStyle}>Warranty Expiration Date</label>
+          <input type="date" name="warranty_date" value={form.warranty_date} onChange={onChange} style={inputStyle} />
+        </div>
+
         <textarea name="service_note" placeholder="Service & Maintenance Notes" rows={4} value={form.service_note} onChange={onChange} style={inputStyle} />
         <input name="coverimage" placeholder="Photo URL" value={form.coverimage} onChange={onChange} style={inputStyle} />
 
