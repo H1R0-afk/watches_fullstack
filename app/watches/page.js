@@ -229,151 +229,10 @@ export default function Page() {
         <h1 className="watch-title" style={{ margin: "0 0 8px", fontSize: "2.9rem", fontWeight: 700, fontFamily: headingFont, letterSpacing: "0.05em", color: "#f7f2e8" }}>
           Caliber &amp; Co.
         </h1>
-        <p style={{ margin: "0 auto 18px", fontSize: "1.02rem", fontStyle: "italic", color: "#b8ae9e", letterSpacing: "0.02em" }}>
+        <p style={{ margin: 0, fontSize: "1.02rem", fontStyle: "italic", color: "#b8ae9e", letterSpacing: "0.02em" }}>
           Watch Rotation, Accuracy &amp; Service Tracker
         </p>
-
-        <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap" }}>
-          <Link
-            href="/watches/new"
-            style={{
-              display: "inline-block",
-              padding: "9px 16px",
-              borderRadius: 8,
-              backgroundColor: "#c8a96e",
-              color: "#161310",
-              border: "1px solid #d7ba82",
-              textDecoration: "none",
-              fontWeight: 700,
-              fontSize: "0.9rem",
-            }}
-          >
-            + Add New Watch
-          </Link>
-          <Link
-            href="/watches/recommendation"
-            style={{
-              display: "inline-block",
-              padding: "9px 16px",
-              borderRadius: 8,
-              backgroundColor: "#1e1b18",
-              color: "#e6dccb",
-              border: "1px solid #3c352d",
-              textDecoration: "none",
-              fontWeight: 600,
-              fontSize: "0.9rem",
-            }}
-          >
-            Recommendation for Today
-          </Link>
-          <Link
-            href="/watches/faq"
-            style={{
-              display: "inline-block",
-              padding: "9px 16px",
-              borderRadius: 8,
-              backgroundColor: "#1e1b18",
-              color: "#e6dccb",
-              border: "1px solid #3c352d",
-              textDecoration: "none",
-              fontWeight: 600,
-              fontSize: "0.9rem",
-            }}
-          >
-            Watch Care &amp; FAQ
-          </Link>
-          <Link
-            href="/watches/service-centers"
-            style={{
-              display: "inline-block",
-              padding: "9px 16px",
-              borderRadius: 8,
-              backgroundColor: "#1e1b18",
-              color: "#e6dccb",
-              border: "1px solid #3c352d",
-              textDecoration: "none",
-              fontWeight: 600,
-              fontSize: "0.9rem",
-            }}
-          >
-            Find Service Near You
-          </Link>
-        </div>
       </header>
-
-      <section
-        className="watch-stats-grid"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-          gap: 14,
-          marginBottom: 18,
-        }}
-      >
-        <div
-          style={{
-            padding: "14px 18px",
-            borderRadius: 12,
-            background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
-            border: "1px solid #2e2923",
-          }}
-        >
-          <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
-            Collection Size
-          </p>
-          <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#f7f2e8" }}>
-            {safeWatches.length} Watches
-          </p>
-        </div>
-
-        <div
-          style={{
-            padding: "14px 18px",
-            borderRadius: 12,
-            background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
-            border: "1px solid #2e2923",
-          }}
-        >
-          <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
-            Mean Daily Drift
-          </p>
-          <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#b8c7a6" }}>
-            ±{avgDrift} s/day
-          </p>
-        </div>
-
-        <div
-          style={{
-            padding: "14px 18px",
-            borderRadius: 12,
-            background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
-            border: "1px solid #2e2923",
-          }}
-        >
-          <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
-            Active Warranties
-          </p>
-          <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#d9be89" }}>
-            {activeWarranties} / {safeWatches.length} Active
-          </p>
-        </div>
-
-        <div
-          style={{
-            padding: "14px 18px",
-            borderRadius: 12,
-            background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
-            border: "1px solid #2e2923",
-          }}
-        >
-          <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
-            Latest Wrist Check
-          </p>
-          <p style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, fontFamily: headingFont, color: "#f7f2e8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            {latestWornWatch ? `${latestWornWatch.brand} ${latestWornWatch.model}` : "None logged yet"}
-          </p>
-        </div>
-      </section>
 
       {errorMsg && (
         <div
@@ -390,52 +249,6 @@ export default function Page() {
         >
           {errorMsg}
         </div>
-      )}
-
-      {reminders.length > 0 && (
-        <section
-          style={{
-            margin: "0 0 18px",
-            padding: "12px 16px",
-            borderRadius: 12,
-            background: "linear-gradient(180deg, #241d15 0%, #1b1611 100%)",
-            border: "1px solid #7c5f32",
-            textAlign: "left",
-            maxWidth: "100%",
-            overflowWrap: "anywhere",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <p style={{ margin: 0, fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#e2be79" }}>
-              Service &amp; Warranty Reminders ({reminders.length})
-            </p>
-            <button
-              type="button"
-              onClick={() => setShowReminders((prev) => !prev)}
-              style={{
-                padding: "4px 10px",
-                borderRadius: 6,
-                backgroundColor: "#2b2217",
-                color: "#e8cb90",
-                border: "1px solid #6b5025",
-                fontFamily: bodyFont,
-                fontSize: "0.78rem",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              {showReminders ? "Hide List" : `View ${reminders.length} Alerts`}
-            </button>
-          </div>
-
-          {showReminders && (
-            <ul style={{ margin: "10px 0 0", paddingLeft: 18, color: "#e8dfd0", fontSize: "0.9rem", lineHeight: 1.55 }}>
-              {reminders.map((msg, i) => (
-                <li key={i}>{msg}</li>
-              ))}
-            </ul>
-          )}
-        </section>
       )}
 
       <div
@@ -545,6 +358,7 @@ export default function Page() {
           gap: 22,
           overflowX: "auto",
           padding: "6px 4px 18px",
+          marginBottom: 24,
           scrollSnapType: "x mandatory",
         }}
       >
@@ -763,6 +577,194 @@ export default function Page() {
           );
         })}
       </div>
+
+      <section style={{ borderTop: "1px solid #2b2620", paddingTop: 24 }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: 10, flexWrap: "wrap", marginBottom: 20 }}>
+          <Link
+            href="/watches/new"
+            style={{
+              display: "inline-block",
+              padding: "9px 16px",
+              borderRadius: 8,
+              backgroundColor: "#c8a96e",
+              color: "#161310",
+              border: "1px solid #d7ba82",
+              textDecoration: "none",
+              fontWeight: 700,
+              fontSize: "0.9rem",
+            }}
+          >
+            + Add New Watch
+          </Link>
+          <Link
+            href="/watches/recommendation"
+            style={{
+              display: "inline-block",
+              padding: "9px 16px",
+              borderRadius: 8,
+              backgroundColor: "#1e1b18",
+              color: "#e6dccb",
+              border: "1px solid #3c352d",
+              textDecoration: "none",
+              fontWeight: 600,
+              fontSize: "0.9rem",
+            }}
+          >
+            Recommendation for Today
+          </Link>
+          <Link
+            href="/watches/faq"
+            style={{
+              display: "inline-block",
+              padding: "9px 16px",
+              borderRadius: 8,
+              backgroundColor: "#1e1b18",
+              color: "#e6dccb",
+              border: "1px solid #3c352d",
+              textDecoration: "none",
+              fontWeight: 600,
+              fontSize: "0.9rem",
+            }}
+          >
+            Watch Care &amp; FAQ
+          </Link>
+          <Link
+            href="/watches/service-centers"
+            style={{
+              display: "inline-block",
+              padding: "9px 16px",
+              borderRadius: 8,
+              backgroundColor: "#1e1b18",
+              color: "#e6dccb",
+              border: "1px solid #3c352d",
+              textDecoration: "none",
+              fontWeight: 600,
+              fontSize: "0.9rem",
+            }}
+          >
+            Find Service Near You
+          </Link>
+        </div>
+
+        <div
+          className="watch-stats-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+            gap: 14,
+            marginBottom: 18,
+          }}
+        >
+          <div
+            style={{
+              padding: "14px 18px",
+              borderRadius: 12,
+              background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
+              border: "1px solid #2e2923",
+            }}
+          >
+            <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
+              Collection Size
+            </p>
+            <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#f7f2e8" }}>
+              {safeWatches.length} Watches
+            </p>
+          </div>
+
+          <div
+            style={{
+              padding: "14px 18px",
+              borderRadius: 12,
+              background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
+              border: "1px solid #2e2923",
+            }}
+          >
+            <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
+              Mean Daily Drift
+            </p>
+            <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#b8c7a6" }}>
+              ±{avgDrift} s/day
+            </p>
+          </div>
+
+          <div
+            style={{
+              padding: "14px 18px",
+              borderRadius: 12,
+              background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
+              border: "1px solid #2e2923",
+            }}
+          >
+            <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
+              Active Warranties
+            </p>
+            <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#d9be89" }}>
+              {activeWarranties} / {safeWatches.length} Active
+            </p>
+          </div>
+
+          <div
+            style={{
+              padding: "14px 18px",
+              borderRadius: 12,
+              background: "linear-gradient(180deg, #1b1815 0%, #161311 100%)",
+              border: "1px solid #2e2923",
+            }}
+          >
+            <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
+              Latest Wrist Check
+            </p>
+            <p style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, fontFamily: headingFont, color: "#f7f2e8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              {latestWornWatch ? `${latestWornWatch.brand} ${latestWornWatch.model}` : "None logged yet"}
+            </p>
+          </div>
+        </div>
+
+        {reminders.length > 0 && (
+          <div
+            style={{
+              padding: "12px 16px",
+              borderRadius: 12,
+              background: "linear-gradient(180deg, #241d15 0%, #1b1611 100%)",
+              border: "1px solid #7c5f32",
+              textAlign: "left",
+              maxWidth: "100%",
+              overflowWrap: "anywhere",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              <p style={{ margin: 0, fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#e2be79" }}>
+                Service &amp; Warranty Reminders ({reminders.length})
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowReminders((prev) => !prev)}
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: 6,
+                  backgroundColor: "#2b2217",
+                  color: "#e8cb90",
+                  border: "1px solid #6b5025",
+                  fontFamily: bodyFont,
+                  fontSize: "0.78rem",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {showReminders ? "Hide List" : `View ${reminders.length} Alerts`}
+              </button>
+            </div>
+
+            {showReminders && (
+              <ul style={{ margin: "10px 0 0", paddingLeft: 18, color: "#e8dfd0", fontSize: "0.9rem", lineHeight: 1.55 }}>
+                {reminders.map((msg, i) => (
+                  <li key={i}>{msg}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
