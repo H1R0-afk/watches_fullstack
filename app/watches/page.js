@@ -226,7 +226,7 @@ export default function Page() {
           Personal Horology Archive
         </p>
         <h1 className="watch-title" style={{ margin: "0 0 8px", fontSize: "2.55rem", fontWeight: 700, fontFamily: headingFont, letterSpacing: "0.04em", color: "#f7f2e8" }}>
-          Watch Log
+          Caliber &amp; Co.
         </h1>
         <p style={{ margin: "0 auto 20px", fontSize: "1.02rem", fontStyle: "italic", color: "#b8ae9e", letterSpacing: "0.02em" }}>
           Watch Rotation, Accuracy &amp; Service Tracker
@@ -400,6 +400,8 @@ export default function Page() {
             background: "linear-gradient(180deg, #241d15 0%, #1b1611 100%)",
             border: "1px solid #7c5f32",
             textAlign: "left",
+            maxWidth: "100%",
+            overflowWrap: "anywhere",
           }}
         >
           <p style={{ margin: "0 0 6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#e2be79" }}>
