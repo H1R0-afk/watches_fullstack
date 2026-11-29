@@ -179,7 +179,7 @@ export default function Page() {
     .filter(Boolean);
 
   return (
-    <div style={{ maxWidth: 1180, margin: "28px auto 56px", padding: "0 20px", fontFamily: bodyFont }}>
+    <div className="watch-page-wrap" style={{ maxWidth: 1180, margin: "28px auto 56px", padding: "0 20px", fontFamily: bodyFont }}>
       <div
         style={{
           display: "flex",
@@ -225,7 +225,7 @@ export default function Page() {
         <p style={{ margin: "0 0 6px", fontSize: "0.78rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#c8a96e" }}>
           Personal Horology Archive
         </p>
-        <h1 style={{ margin: "0 0 8px", fontSize: "2.55rem", fontWeight: 700, fontFamily: headingFont, letterSpacing: "0.04em", color: "#f7f2e8" }}>
+        <h1 className="watch-title" style={{ margin: "0 0 8px", fontSize: "2.55rem", fontWeight: 700, fontFamily: headingFont, letterSpacing: "0.04em", color: "#f7f2e8" }}>
           Watch Log
         </h1>
         <p style={{ margin: "0 auto 20px", fontSize: "1.02rem", fontStyle: "italic", color: "#b8ae9e", letterSpacing: "0.02em" }}>
@@ -301,6 +301,7 @@ export default function Page() {
       </header>
 
       <section
+        className="watch-stats-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
@@ -413,6 +414,7 @@ export default function Page() {
       )}
 
       <div
+        className="watch-filter-bar"
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -452,8 +454,9 @@ export default function Page() {
           })}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", width: "100%", maxWidth: 420, justifyContent: "flex-end" }}>
           <input
+            className="watch-search-input"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -466,7 +469,9 @@ export default function Page() {
               border: "1px solid #3c352d",
               fontFamily: bodyFont,
               fontSize: "0.88rem",
-              minWidth: 210,
+              minWidth: 0,
+              width: "100%",
+              maxWidth: 240,
             }}
           />
           <button
@@ -508,6 +513,7 @@ export default function Page() {
 
       <div
         ref={scrollRef}
+        className="watch-carousel"
         style={{
           display: "flex",
           flexDirection: "row",
@@ -550,6 +556,7 @@ export default function Page() {
           return (
             <article
               key={item.id}
+              className="watch-card"
               onMouseEnter={() => setHoveredId(item.id)}
               onMouseLeave={() => setHoveredId(null)}
               style={{

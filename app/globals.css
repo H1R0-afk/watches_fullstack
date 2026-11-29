@@ -56,3 +56,44 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+@media (max-width: 640px) {
+  .watch-page-wrap {
+    margin: 18px auto 40px !important;
+    padding: 0 14px !important;
+  }
+
+  .watch-title {
+    font-size: 2rem !important;
+  }
+
+  .watch-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .watch-filter-bar {
+    padding: 10px 12px !important;
+  }
+
+  .watch-search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .watch-carousel {
+    gap: 14px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .watch-card {
+    flex: 0 0 calc(100vw - 36px) !important;
+    max-width: 350px;
+    padding: 15px !important;
+  }
+
+  .watch-card img {
+    height: 180px !important;
+  }
+}
