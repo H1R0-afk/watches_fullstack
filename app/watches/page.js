@@ -38,6 +38,7 @@ export default function Page() {
   const [wearingId, setWearingId] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [movementFilter, setMovementFilter] = useState("All");
+  const [showReminders, setShowReminders] = useState(false);
   const [clockText, setClockText] = useState({ local: "", utc: "", tick: false });
   const scrollRef = useRef(null);
 
@@ -179,7 +180,7 @@ export default function Page() {
     .filter(Boolean);
 
   return (
-    <div className="watch-page-wrap" style={{ maxWidth: 1180, margin: "28px auto 56px", padding: "0 20px", fontFamily: bodyFont }}>
+    <div className="watch-page-wrap" style={{ maxWidth: 1180, margin: "24px auto 56px", padding: "0 20px", fontFamily: bodyFont }}>
       <div
         style={{
           display: "flex",
@@ -188,7 +189,7 @@ export default function Page() {
           flexWrap: "wrap",
           gap: 10,
           padding: "8px 16px",
-          marginBottom: 22,
+          marginBottom: 18,
           borderRadius: 999,
           backgroundColor: "#191613",
           border: "1px solid #2d2721",
@@ -221,14 +222,14 @@ export default function Page() {
         </div>
       </div>
 
-      <header style={{ textAlign: "center", marginBottom: 26 }}>
+      <header style={{ textAlign: "center", marginBottom: 22 }}>
         <p style={{ margin: "0 0 6px", fontSize: "0.78rem", letterSpacing: "0.22em", textTransform: "uppercase", color: "#c8a96e" }}>
           Personal Horology Archive
         </p>
-        <h1 className="watch-title" style={{ margin: "0 0 8px", fontSize: "2.55rem", fontWeight: 700, fontFamily: headingFont, letterSpacing: "0.04em", color: "#f7f2e8" }}>
+        <h1 className="watch-title" style={{ margin: "0 0 8px", fontSize: "2.9rem", fontWeight: 700, fontFamily: headingFont, letterSpacing: "0.05em", color: "#f7f2e8" }}>
           Caliber &amp; Co.
         </h1>
-        <p style={{ margin: "0 auto 20px", fontSize: "1.02rem", fontStyle: "italic", color: "#b8ae9e", letterSpacing: "0.02em" }}>
+        <p style={{ margin: "0 auto 18px", fontSize: "1.02rem", fontStyle: "italic", color: "#b8ae9e", letterSpacing: "0.02em" }}>
           Watch Rotation, Accuracy &amp; Service Tracker
         </p>
 
@@ -306,7 +307,7 @@ export default function Page() {
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
           gap: 14,
-          marginBottom: 22,
+          marginBottom: 18,
         }}
       >
         <div
@@ -320,8 +321,8 @@ export default function Page() {
           <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
             Collection Size
           </p>
-          <p style={{ margin: 0, fontSize: "1.35rem", fontWeight: 700, fontFamily: headingFont, color: "#f7f2e8" }}>
-            {safeWatches.length} Timepieces
+          <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#f7f2e8" }}>
+            {safeWatches.length} Watches
           </p>
         </div>
 
@@ -336,7 +337,7 @@ export default function Page() {
           <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
             Mean Daily Drift
           </p>
-          <p style={{ margin: 0, fontSize: "1.35rem", fontWeight: 700, fontFamily: headingFont, color: "#b8c7a6" }}>
+          <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#b8c7a6" }}>
             ±{avgDrift} s/day
           </p>
         </div>
@@ -352,8 +353,8 @@ export default function Page() {
           <p style={{ margin: "0 0 4px", fontSize: "0.74rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a99f8e" }}>
             Active Warranties
           </p>
-          <p style={{ margin: 0, fontSize: "1.35rem", fontWeight: 700, fontFamily: headingFont, color: "#d9be89" }}>
-            {activeWarranties} of {safeWatches.length} Covered
+          <p style={{ margin: 0, fontSize: "1.3rem", fontWeight: 700, fontFamily: headingFont, color: "#d9be89" }}>
+            {activeWarranties} / {safeWatches.length} Active
           </p>
         </div>
 
@@ -378,7 +379,7 @@ export default function Page() {
         <div
           style={{
             maxWidth: 880,
-            margin: "0 auto 20px",
+            margin: "0 auto 16px",
             padding: "12px 16px",
             borderRadius: 10,
             backgroundColor: "#2b1918",
@@ -394,8 +395,8 @@ export default function Page() {
       {reminders.length > 0 && (
         <section
           style={{
-            margin: "0 0 22px",
-            padding: "14px 18px",
+            margin: "0 0 18px",
+            padding: "12px 16px",
             borderRadius: 12,
             background: "linear-gradient(180deg, #241d15 0%, #1b1611 100%)",
             border: "1px solid #7c5f32",
@@ -404,14 +405,36 @@ export default function Page() {
             overflowWrap: "anywhere",
           }}
         >
-          <p style={{ margin: "0 0 6px", fontSize: "0.82rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#e2be79" }}>
-            Service &amp; Warranty Reminders ({reminders.length})
-          </p>
-          <ul style={{ margin: 0, paddingLeft: 18, color: "#e8dfd0", fontSize: "0.92rem", lineHeight: 1.55 }}>
-            {reminders.map((msg, i) => (
-              <li key={i}>{msg}</li>
-            ))}
-          </ul>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <p style={{ margin: 0, fontSize: "0.8rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#e2be79" }}>
+              Service &amp; Warranty Reminders ({reminders.length})
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowReminders((prev) => !prev)}
+              style={{
+                padding: "4px 10px",
+                borderRadius: 6,
+                backgroundColor: "#2b2217",
+                color: "#e8cb90",
+                border: "1px solid #6b5025",
+                fontFamily: bodyFont,
+                fontSize: "0.78rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {showReminders ? "Hide List" : `View ${reminders.length} Alerts`}
+            </button>
+          </div>
+
+          {showReminders && (
+            <ul style={{ margin: "10px 0 0", paddingLeft: 18, color: "#e8dfd0", fontSize: "0.9rem", lineHeight: 1.55 }}>
+              {reminders.map((msg, i) => (
+                <li key={i}>{msg}</li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 
